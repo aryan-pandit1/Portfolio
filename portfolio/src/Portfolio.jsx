@@ -38,41 +38,22 @@ const Github = ({ className = 'w-4 h-4' }) => (
   </svg>
 );
 
-const Linkedin = ({ className = 'w-4 h-4' }) => (
-  <svg
-    className={className}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-    <rect width="4" height="12" x="2" y="9" />
-    <circle cx="4" cy="4" r="2" />
-  </svg>
-);
-
 /**
  * ============================================================================
  * REUSABLE UTILITY: Lightweight IntersectionObserver Scroll Reveal
  * Respects prefers-reduced-motion for accessibility.
  * ============================================================================
  */
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const Reveal = ({ children, className = '', delay = 0 }) => {
   const ref = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(prefersReducedMotion);
 
   useEffect(() => {
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReduced) {
-      setIsVisible(true);
-      return;
-    }
+    if (prefersReducedMotion()) return undefined;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -1715,19 +1696,6 @@ const Contact = () => {
                   <ArrowUpRight className="w-4 h-4 text-[#777777] group-hover:text-[#465BDB]" />
                 </a>
 
-                <div className="py-5 flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <Linkedin className="w-4 h-4 text-[#777777]" />
-                    <div>
-                      <p className="text-xs font-mono uppercase tracking-wider text-[#777777]">
-                        LinkedIn
-                      </p>
-                      <p className="text-sm font-mono text-[#777777] mt-0.5">
-                        [ADD LINK] — Placeholder
-                      </p>
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
