@@ -13,47 +13,114 @@ import {
   ArrowLeftRight,
   Calendar,
   Clock,
-  BookOpen,
-  TrendingUp,
-  CheckCircle2,
   Train,
   Users,
   Mail,
   Info,
   Frame,
+  Bell,
+  GraduationCap,
+  MapPin,
+  Monitor,
+  Smartphone,
+  RotateCcw,
 } from 'lucide-react';
 
-const Github = ({ className = 'w-4 h-4' }) => (
+/**
+ * ============================================================================
+ * INLINE BRAND SVG ICONS
+ * Defined locally so the app never breaks on newer lucide-react versions
+ * where brand icons were removed.
+ * ============================================================================
+ */
+const GithubIcon = ({ className = 'w-4 h-4' }) => (
   <svg
     className={className}
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2"
+    strokeWidth="1.8"
     strokeLinecap="round"
     strokeLinejoin="round"
+    aria-hidden="true"
   >
     <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
     <path d="M9 18c-4.51 2-5-2-7-2" />
   </svg>
 );
 
+const LinkedinIcon = ({ className = 'w-4 h-4' }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+    <rect width="4" height="12" x="2" y="9" />
+    <circle cx="4" cy="4" r="2" />
+  </svg>
+);
+
+const InstagramIcon = ({ className = 'w-4 h-4' }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+  </svg>
+);
+
+const FigmaIcon = ({ className = 'w-4 h-4' }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z" />
+    <path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z" />
+    <path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z" />
+    <path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z" />
+    <path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z" />
+  </svg>
+);
+
 /**
  * ============================================================================
- * REUSABLE UTILITY: Lightweight IntersectionObserver Scroll Reveal
- * Respects prefers-reduced-motion for accessibility.
+ * REUSABLE UTILITY: Lightweight Scroll Reveal
+ * Uses IntersectionObserver and respects prefers-reduced-motion.
  * ============================================================================
  */
-const prefersReducedMotion = () =>
-  typeof window !== 'undefined' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 const Reveal = ({ children, className = '', delay = 0 }) => {
   const ref = useRef(null);
-  const [isVisible, setIsVisible] = useState(prefersReducedMotion);
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    if (prefersReducedMotion()) return undefined;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced) {
+      setIsVisible(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -85,7 +152,6 @@ const Reveal = ({ children, className = '', delay = 0 }) => {
 /**
  * ============================================================================
  * COMPONENT 1: Navbar
- * Minimal sticky navigation bar with mobile drawer and smooth scrolling.
  * ============================================================================
  */
 const Navbar = () => {
@@ -114,7 +180,6 @@ const Navbar = () => {
         aria-label="Primary Navigation"
         className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between"
       >
-        {/* Brand Wordmark */}
         <a
           href="#home"
           onClick={(e) => handleNavClick(e, '#home')}
@@ -123,7 +188,7 @@ const Navbar = () => {
           ARYAN PANDIT<span className="text-[#465BDB]">.</span>
         </a>
 
-        {/* Desktop Links */}
+        {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-8">
           <ul className="flex items-center gap-7">
             {navLinks.map((item) => (
@@ -144,11 +209,11 @@ const Navbar = () => {
             onClick={(e) => handleNavClick(e, '#contact')}
             className="text-xs font-mono uppercase tracking-[0.12em] px-4 py-2.5 border border-[#171717] text-[#171717] hover:bg-[#465BDB] hover:border-[#465BDB] hover:text-[#F7F6F2] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#465BDB]"
           >
-            Get in Touch
+            Let&apos;s Connect
           </a>
         </div>
 
-        {/* Mobile Menu Toggle */}
+        {/* Mobile Toggle */}
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
@@ -181,7 +246,7 @@ const Navbar = () => {
             onClick={(e) => handleNavClick(e, '#contact')}
             className="mt-4 block w-full text-center text-xs font-mono uppercase tracking-[0.12em] px-4 py-3 bg-[#171717] text-[#F7F6F2] hover:bg-[#465BDB] transition-colors"
           >
-            Get in Touch
+            Let&apos;s Connect
           </a>
         </div>
       )}
@@ -192,11 +257,11 @@ const Navbar = () => {
 /**
  * ============================================================================
  * COMPONENT 2: Hero
- * Editorial 12-column hero with interactive Swiss-grid Design Canvas Specimen.
+ * Editorial 12-column hero with interactive Swiss-grid drafting specimen.
  * ============================================================================
  */
 const Hero = () => {
-  const [canvasMode, setCanvasMode] = useState('editorial'); // 'editorial' | 'wireframe'
+  const [canvasMode, setCanvasMode] = useState('editorial');
   const [showGrid, setShowGrid] = useState(true);
   const [hoveredCoord, setHoveredCoord] = useState({ x: 48, y: 32 });
 
@@ -219,10 +284,10 @@ const Hero = () => {
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left 7 Columns: Editorial Typography & CTAs */}
+          {/* Left 7 Columns */}
           <div className="lg:col-span-7">
-            {/* Availability Indicator */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 border border-[#E5E5E5] bg-[#FFFFFF]/70 mb-8">
+            {/* Status Pill */}
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 border border-[#E5E5E5] bg-[#FFFFFF]/80 mb-8">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#465BDB] opacity-60"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#465BDB]"></span>
@@ -232,12 +297,10 @@ const Hero = () => {
               </span>
             </div>
 
-            {/* Small Mono Intro */}
             <p className="text-xs sm:text-sm font-mono uppercase tracking-[0.18em] text-[#777777] mb-4">
               HELLO, I&apos;M ARYAN PANDIT.
             </p>
 
-            {/* Main Display Heading */}
             <h1 className="text-4xl sm:text-5xl lg:text-[3.65rem] font-semibold tracking-[-0.03em] leading-[1.08] text-[#171717] mb-7">
               Designing digital experiences where{' '}
               <span className="font-serif italic font-normal text-[#465BDB] tracking-[-0.01em]">
@@ -246,14 +309,12 @@ const Hero = () => {
               meets technology.
             </h1>
 
-            {/* Supporting Paragraph */}
             <p className="text-base sm:text-lg text-[#777777] leading-relaxed max-w-2xl mb-10">
               I&apos;m an Artificial Intelligence undergraduate at IIIT Vadodara, exploring the
               intersection of UI/UX design, visual creativity, and full-stack development. I enjoy
               transforming complex ideas into intuitive and meaningful digital experiences.
             </p>
 
-            {/* Primary & Secondary CTAs */}
             <div className="flex flex-wrap items-center gap-4">
               <button
                 type="button"
@@ -274,16 +335,13 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* Right 5 Columns: Interactive Swiss-Grid Editorial Design Specimen */}
+          {/* Right 5 Columns: Interactive Swiss-Grid Drafting Specimen */}
           <div className="lg:col-span-5">
             <div className="border border-[#E5E5E5] bg-[#FFFFFF] p-4 sm:p-5">
-              {/* Top Inspector Toolbar */}
               <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-[#E5E5E5]">
-                <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#777777]">
-                    Canvas / 01
-                  </span>
-                </div>
+                <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#777777]">
+                  Canvas / 01
+                </span>
 
                 <div className="flex items-center gap-1.5">
                   <button
@@ -317,12 +375,10 @@ const Hero = () => {
                 </div>
               </div>
 
-              {/* Interactive Drafting Stage */}
               <div
                 onMouseMove={handleCanvasMove}
                 className="relative h-72 sm:h-80 border border-[#E5E5E5] bg-[#F7F6F2] overflow-hidden select-none p-5 flex flex-col justify-between"
               >
-                {/* Optional Swiss Drafting Grid */}
                 {showGrid && (
                   <div
                     aria-hidden="true"
@@ -335,7 +391,6 @@ const Hero = () => {
                   />
                 )}
 
-                {/* Top Scale Ruler */}
                 <div className="relative z-10 flex items-center justify-between text-[10px] font-mono text-[#777777]">
                   <span>CRAFT + SYSTEMS</span>
                   <span>
@@ -344,7 +399,6 @@ const Hero = () => {
                   </span>
                 </div>
 
-                {/* Central Specimen Composition */}
                 <div className="relative z-10 my-auto">
                   {canvasMode === 'editorial' ? (
                     <div className="space-y-4">
@@ -377,7 +431,6 @@ const Hero = () => {
                     </div>
                   ) : (
                     <div className="space-y-3">
-                      {/* Wireframe Spec Representation */}
                       <div className="border border-dashed border-[#465BDB] p-3 bg-[#FFFFFF]/80">
                         <div className="flex items-center justify-between mb-2">
                           <span className="text-[10px] font-mono text-[#465BDB]">
@@ -406,7 +459,6 @@ const Hero = () => {
                   )}
                 </div>
 
-                {/* Bottom Spec Metadata */}
                 <div className="relative z-10 flex items-center justify-between pt-3 border-t border-[#E5E5E5] text-[10px] font-mono text-[#777777]">
                   <span>ILLUSTRATION → UI → CODE</span>
                   <span className="text-[#171717]">IIIT VADODARA</span>
@@ -422,247 +474,517 @@ const Hero = () => {
 
 /**
  * ============================================================================
- * SUB-COMPONENT: Interactive SEMTREK Mockup (Desktop + Mobile Companion)
- * Demonstrates Light/Dark mode and clickable academic tabs.
+ * SUB-COMPONENT: Circular SVG Progress Ring (Used in Real Semtrek UI)
+ * ============================================================================
+ */
+const CircularRing = ({ percentage, color = '#10B981', trackColor = '#E2E8F0', size = 84 }) => {
+  const strokeWidth = 7;
+  const radius = (size - strokeWidth) / 2;
+  const circumference = 2 * Math.PI * radius;
+  const clamped = Math.max(0, Math.min(100, percentage));
+  const offset = circumference - (clamped / 100) * circumference;
+
+  return (
+    <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
+      <svg width={size} height={size} className="-rotate-90">
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          stroke={trackColor}
+          strokeWidth={strokeWidth}
+        />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          stroke={color}
+          strokeWidth={strokeWidth}
+          strokeDasharray={circumference}
+          strokeDashoffset={offset}
+          strokeLinecap="round"
+          className="transition-all duration-500 ease-out"
+        />
+      </svg>
+      <span className="absolute text-sm font-bold tracking-tight">{clamped}%</span>
+    </div>
+  );
+};
+
+/**
+ * ============================================================================
+ * SUB-COMPONENT: Real SEMTREK Interactive Preview (Desktop & Mobile)
+ * Faithfully modeled after the real Semtrek Semester 3 Dashboard UI.
  * ============================================================================
  */
 const SemtrekMockup = () => {
   const [darkMode, setDarkMode] = useState(false);
-  const [activeTab, setActiveTab] = useState('overview');
+  const [viewport, setViewport] = useState('desktop'); // 'desktop' | 'mobile'
+  const [activeTab, setActiveTab] = useState('Dashboard');
+  const [simulatedCgpa, setSimulatedCgpa] = useState(8.7);
 
-  const tabs = [
-    { id: 'overview', label: 'Overview', icon: BookOpen },
-    { id: 'attendance', label: 'Attendance', icon: CheckCircle2 },
-    { id: 'cgpa', label: 'CGPA Predictor', icon: TrendingUp },
-    { id: 'timetable', label: 'Timetable', icon: Calendar },
-  ];
+  // Real baseline stats from Semtrek Semester 3
+  const [schedule, setSchedule] = useState([
+    {
+      id: 'maths',
+      name: 'Maths',
+      time: '01:45 PM - 03:15 PM',
+      room: '2113',
+      status: null, // null | 'present' | 'absent'
+    },
+    {
+      id: 'evs',
+      name: 'EVS',
+      time: '11:15 AM - 12:30 PM',
+      room: '2118',
+      status: null,
+    },
+  ]);
 
-  const surface = darkMode ? 'bg-[#141416] text-[#F5F5F5]' : 'bg-[#FFFFFF] text-[#171717]';
-  const subSurface = darkMode ? 'bg-[#1E1E22] border-[#2E2E34]' : 'bg-[#F7F6F2] border-[#E5E5E5]';
-  const muted = darkMode ? 'text-[#A0A0A8]' : 'text-[#777777]';
-  const borderCol = darkMode ? 'border-[#2E2E34]' : 'border-[#E5E5E5]';
+  const basePresent = 85;
+  const baseAbsent = 6;
+
+  const addedPresent = schedule.filter((c) => c.status === 'present').length;
+  const addedAbsent = schedule.filter((c) => c.status === 'absent').length;
+
+  const totalPresent = basePresent + addedPresent;
+  const totalAbsent = baseAbsent + addedAbsent;
+  const totalClasses = totalPresent + totalAbsent;
+  const attendancePct = Math.round((totalPresent / totalClasses) * 100);
+  const remainingCount = schedule.filter((c) => c.status === null).length;
+
+  const markClass = (id, status) => {
+    setSchedule((prev) =>
+      prev.map((item) =>
+        item.id === id ? { ...item, status: item.status === status ? null : status } : item
+      )
+    );
+  };
+
+  const markAllAbsent = () => {
+    setSchedule((prev) => prev.map((item) => ({ ...item, status: 'absent' })));
+  };
+
+  const resetSchedule = () => {
+    setSchedule((prev) => prev.map((item) => ({ ...item, status: null })));
+  };
+
+  const navTabs = ['Dashboard', 'Attendance', 'GPA Calculator', 'Internals'];
+
+  const appBg = darkMode
+    ? 'bg-[#0F1117] text-[#F1F5F9]'
+    : 'bg-gradient-to-br from-[#F4F6FD] via-[#F7F6FC] to-[#EEF2FF] text-[#1E293B]';
+  const cardBg = darkMode
+    ? 'bg-[#181B24] border-[#262B38]'
+    : 'bg-[#FFFFFF]/95 border-[#E2E8F0] shadow-sm';
+  const subCardBg = darkMode
+    ? 'bg-[#1E2230] border-[#2B3142]'
+    : 'bg-[#F8FAFC] border-[#E2E8F0]';
+  const mutedText = darkMode ? 'text-[#94A3B8]' : 'text-[#64748B]';
 
   return (
     <div className="space-y-4">
-      {/* Interactive Preview Controls Bar */}
+      {/* External Preview Controls */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-[#FFFFFF] border border-[#E5E5E5]">
         <div className="flex items-center gap-2 text-xs font-mono text-[#777777]">
           <Info className="w-3.5 h-3.5 text-[#465BDB]" />
-          <span>Interactive Interface Preview — Click tabs &amp; toggle theme</span>
+          <span>Interactive Semtrek UI — Click Present / Absent to update live attendance rings</span>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setDarkMode((d) => !d)}
-          className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-mono border border-[#E5E5E5] hover:border-[#171717] text-[#171717] bg-[#F7F6F2] transition-colors"
-        >
-          {darkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
-          {darkMode ? 'Switch to Light Mode' : 'Preview Dark Mode'}
-        </button>
+        <div className="flex items-center gap-2">
+          {/* Desktop / Mobile Switcher */}
+          <div className="inline-flex border border-[#E5E5E5] bg-[#F7F6F2]">
+            <button
+              type="button"
+              onClick={() => setViewport('desktop')}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-mono transition-colors ${
+                viewport === 'desktop'
+                  ? 'bg-[#171717] text-[#F7F6F2]'
+                  : 'text-[#777777] hover:text-[#171717]'
+              }`}
+            >
+              <Monitor className="w-3.5 h-3.5" />
+              Desktop
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewport('mobile')}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-mono transition-colors ${
+                viewport === 'mobile'
+                  ? 'bg-[#171717] text-[#F7F6F2]'
+                  : 'text-[#777777] hover:text-[#171717]'
+              }`}
+            >
+              <Smartphone className="w-3.5 h-3.5" />
+              Mobile
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setDarkMode((d) => !d)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono border border-[#E5E5E5] hover:border-[#171717] text-[#171717] bg-[#F7F6F2] transition-colors"
+          >
+            {darkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+            {darkMode ? 'Light' : 'Dark'}
+          </button>
+        </div>
       </div>
 
-      {/* Desktop + Mobile Mockup Showcase Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Desktop Dashboard Frame (9 Cols) */}
-        <div
-          className={`lg:col-span-9 border ${borderCol} ${surface} transition-colors duration-300 overflow-hidden`}
-        >
-          {/* Browser Chrome */}
-          <div className={`px-4 py-2.5 border-b ${borderCol} flex items-center justify-between`}>
-            <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#E5E5E5]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#E5E5E5]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#E5E5E5]" />
+      {/* App Preview Frame */}
+      <div
+        className={`mx-auto transition-all duration-300 border border-[#E5E5E5] overflow-hidden ${
+          viewport === 'mobile' ? 'max-w-[390px] rounded-2xl shadow-lg' : 'w-full'
+        }`}
+      >
+        <div className={`${appBg} p-4 sm:p-6 transition-colors duration-300`}>
+          {/* Floating Pill Top Navbar (Exact Semtrek Layout) */}
+          <div
+            className={`mx-auto max-w-4xl rounded-full border px-4 py-2 mb-6 flex items-center justify-between gap-3 ${cardBg}`}
+          >
+            {/* Brand */}
+            <div className="flex items-center gap-2 shrink-0">
+              <div className="w-7 h-7 rounded-lg bg-[#1E293B] text-[#FBBF24] flex items-center justify-center">
+                <GraduationCap className="w-4 h-4" />
+              </div>
+              <div className="leading-tight">
+                <p className="text-xs font-bold tracking-tight">Semtrek</p>
+                {viewport === 'desktop' && (
+                  <p className={`text-[9px] ${mutedText}`}>Your Academic Companion</p>
+                )}
+              </div>
             </div>
-            <span className={`text-[11px] font-mono ${muted}`}>semtrek.app / dashboard</span>
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#465BDB]">
-              Desktop UI
+
+            {/* Center Pill Tabs */}
+            {viewport === 'desktop' && (
+              <div className="hidden md:flex items-center gap-1">
+                {navTabs.map((tab) => (
+                  <button
+                    key={tab}
+                    type="button"
+                    onClick={() => setActiveTab(tab)}
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                      activeTab === tab
+                        ? 'bg-[#2563EB]/12 text-[#2563EB] font-semibold'
+                        : `${mutedText} hover:text-[#2563EB]`
+                    }`}
+                  >
+                    {tab}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Right Utility Icons */}
+            <div className="flex items-center gap-2.5">
+              <div className="relative">
+                <Bell className={`w-4 h-4 ${mutedText}`} />
+                <span className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 rounded-full bg-[#EF4444] text-white text-[9px] font-bold flex items-center justify-center">
+                  8
+                </span>
+              </div>
+              {viewport === 'desktop' && (
+                <>
+                  <Calendar className={`w-4 h-4 hidden sm:block ${mutedText}`} />
+                  <Grid className={`w-4 h-4 hidden sm:block ${mutedText}`} />
+                </>
+              )}
+              <button
+                type="button"
+                onClick={() => setDarkMode((d) => !d)}
+                aria-label="Toggle Semtrek dark mode"
+                className={`p-1 rounded-full hover:bg-black/5 ${mutedText}`}
+              >
+                {darkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+              </button>
+              <div className="flex items-center gap-1.5 pl-1">
+                <span className="w-6 h-6 rounded-full bg-[#171717] text-white text-[10px] font-semibold flex items-center justify-center">
+                  A
+                </span>
+                {viewport === 'desktop' && (
+                  <span className="text-xs font-semibold hidden sm:inline">Aryan</span>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile Tab Strip */}
+          {viewport === 'mobile' && (
+            <div className="flex gap-1.5 overflow-x-auto pb-3 mb-3">
+              {navTabs.map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setActiveTab(tab)}
+                  className={`px-3 py-1 rounded-full text-[11px] whitespace-nowrap font-medium ${
+                    activeTab === tab
+                      ? 'bg-[#2563EB] text-white'
+                      : `${cardBg} ${mutedText}`
+                  }`}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {/* Dashboard Header */}
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <div>
+              <h4 className="text-xl sm:text-2xl font-bold tracking-tight">
+                {activeTab === 'Dashboard' ? 'Dashboard' : activeTab}
+              </h4>
+              <p className={`text-xs ${mutedText}`}>Welcome back, @aryan 👋</p>
+            </div>
+            <span className="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#2563EB]/10 text-[#2563EB]">
+              Active: Semester 3
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-12 min-h-[340px]">
-            {/* Sidebar Nav */}
-            <div className={`sm:col-span-3 border-b sm:border-b-0 sm:border-r ${borderCol} p-3`}>
-              <div className="px-2.5 py-2 mb-2">
-                <p className="text-xs font-semibold tracking-wider uppercase">SEMTREK</p>
-                <p className={`text-[10px] font-mono ${muted}`}>Academic Workspace</p>
+          {/* TAB: GPA Calculator Interactive Mini-View */}
+          {activeTab === 'GPA Calculator' ? (
+            <div className={`rounded-2xl border p-5 ${cardBg} space-y-4`}>
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className={`text-[11px] font-semibold uppercase tracking-wider ${mutedText}`}>
+                    Interactive CGPA Simulator
+                  </p>
+                  <p className="text-sm font-semibold mt-0.5">Adjust expected Semester 3 SPI</p>
+                </div>
+                <span className="text-2xl font-bold text-[#2563EB]">
+                  {simulatedCgpa.toFixed(1)}
+                  <span className={`text-xs font-normal ${mutedText}`}>/10</span>
+                </span>
               </div>
-              <div className="flex sm:flex-col gap-1 overflow-x-auto">
-                {tabs.map((tab) => {
-                  const Icon = tab.icon;
-                  const active = activeTab === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => setActiveTab(tab.id)}
-                      className={`flex items-center gap-2 px-2.5 py-2 text-xs text-left whitespace-nowrap transition-colors ${
-                        active
-                          ? 'bg-[#465BDB] text-[#FFFFFF] font-medium'
-                          : `${muted} hover:text-[#465BDB]`
-                      }`}
-                    >
-                      <Icon className="w-3.5 h-3.5 shrink-0" />
-                      <span>{tab.label}</span>
-                    </button>
-                  );
-                })}
+              <input
+                type="range"
+                min="6.0"
+                max="10.0"
+                step="0.1"
+                value={simulatedCgpa}
+                onChange={(e) => setSimulatedCgpa(parseFloat(e.target.value))}
+                className="w-full accent-[#2563EB]"
+              />
+              <div className="flex justify-between text-[11px] font-mono text-[#64748B]">
+                <span>6.0</span>
+                <span>Target: 8.5+</span>
+                <span>10.0</span>
               </div>
             </div>
+          ) : (
+            <>
+              {/* 4 Top Metric Cards */}
+              <div
+                className={`grid gap-3.5 mb-4 ${
+                  viewport === 'mobile' ? 'grid-cols-2' : 'grid-cols-2 lg:grid-cols-4'
+                }`}
+              >
+                {/* Card 1: Overall Attendance */}
+                <div className={`rounded-2xl border p-4 flex flex-col items-center text-center ${cardBg}`}>
+                  <p className={`text-[10px] font-bold uppercase tracking-wider mb-2.5 ${mutedText}`}>
+                    OVERALL ATTENDANCE (SEM 3)
+                  </p>
+                  <CircularRing
+                    percentage={attendancePct}
+                    color={attendancePct >= 75 ? '#10B981' : '#EF4444'}
+                    trackColor={darkMode ? '#262B38' : '#E2E8F0'}
+                    size={76}
+                  />
+                  <span
+                    className={`mt-2 text-[10px] font-bold uppercase tracking-wider ${
+                      attendancePct >= 75 ? 'text-[#10B981]' : 'text-[#EF4444]'
+                    }`}
+                  >
+                    {attendancePct >= 75 ? 'GOOD STANDING' : 'BELOW 75%'}
+                  </span>
+                </div>
 
-            {/* Main Content Area */}
-            <div className="sm:col-span-9 p-5">
-              {activeTab === 'overview' && (
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className={`text-[11px] font-mono uppercase ${muted}`}>Semester Overview</p>
-                      <h4 className="text-base font-semibold mt-0.5">Academic Dashboard</h4>
-                    </div>
-                    <span className="text-[11px] font-mono px-2.5 py-1 border border-[#465BDB]/40 text-[#465BDB]">
-                      Illustrative Data
+                {/* Card 2: CGPA */}
+                <div className={`rounded-2xl border p-4 flex flex-col justify-between ${cardBg}`}>
+                  <p className={`text-[10px] font-bold uppercase tracking-wider ${mutedText}`}>
+                    CGPA
+                  </p>
+                  <div className="my-3">
+                    <span className="text-2xl font-bold text-[#EF4444]">
+                      {simulatedCgpa.toFixed(1)}
                     </span>
+                    <span className={`text-xs ${mutedText}`}>/10</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('GPA Calculator')}
+                    className="text-[10px] text-left text-[#2563EB] hover:underline font-medium"
+                  >
+                    Simulate in GPA Calculator →
+                  </button>
+                </div>
+
+                {/* Card 3: Average Internals */}
+                <div className={`rounded-2xl border p-4 flex flex-col justify-between ${cardBg}`}>
+                  <p className={`text-[10px] font-bold uppercase tracking-wider ${mutedText}`}>
+                    AVERAGE INTERNALS
+                  </p>
+                  <div className="my-3">
+                    <span className="text-2xl font-bold">0</span>
+                    <span className={`text-xs ${mutedText}`}>/100</span>
+                  </div>
+                  <p className={`text-[10px] ${mutedText}`}>Mid-sem scores pending</p>
+                </div>
+
+                {/* Card 4: Total Courses */}
+                <div className={`rounded-2xl border p-4 flex flex-col justify-between ${cardBg}`}>
+                  <p className={`text-[10px] font-bold uppercase tracking-wider ${mutedText}`}>
+                    TOTAL COURSES
+                  </p>
+                  <div className="my-3 flex items-baseline gap-1.5">
+                    <span className="text-2xl font-bold">8</span>
+                    <span className={`text-xs ${mutedText}`}>Courses</span>
+                  </div>
+                  <p className={`text-[10px] ${mutedText}`}>👉 Click to view &amp; manage</p>
+                </div>
+              </div>
+
+              {/* Green Health Banner */}
+              <div
+                className={`rounded-xl border-l-4 border-l-[#10B981] border px-4 py-2.5 mb-5 text-xs font-medium flex items-center justify-between gap-2 ${
+                  darkMode
+                    ? 'bg-[#10B981]/10 border-[#10B981]/25 text-[#6EE7B7]'
+                    : 'bg-[#ECFDF5] border-[#A7F3D0] text-[#047857]'
+                }`}
+              >
+                <span>
+                  ✅ Your active semester attendance is healthy at{' '}
+                  <strong className="font-bold">{attendancePct}%</strong>. Keep it up!
+                </span>
+              </div>
+
+              {/* Bottom 2-Column Grid: Today's Schedule + Attendance Overview */}
+              <div
+                className={`grid gap-4 ${
+                  viewport === 'mobile' ? 'grid-cols-1' : 'grid-cols-1 lg:grid-cols-12'
+                }`}
+              >
+                {/* Left: Today's Schedule */}
+                <div className={viewport === 'mobile' ? '' : 'lg:col-span-7'}>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div className="flex items-center gap-2">
+                      <h5 className="text-sm font-bold">Today&apos;s Schedule</h5>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#2563EB]/10 text-[#2563EB]">
+                        {remainingCount} Remaining
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={resetSchedule}
+                        className="px-2.5 py-1 rounded-lg bg-[#F59E0B] text-white text-[10px] font-semibold hover:bg-[#D97706] transition-colors inline-flex items-center gap-1"
+                      >
+                        {remainingCount < 2 && <RotateCcw className="w-2.5 h-2.5" />}
+                        Day Off
+                      </button>
+                      <button
+                        type="button"
+                        onClick={markAllAbsent}
+                        className="px-2.5 py-1 rounded-lg bg-[#EF4444] text-white text-[10px] font-semibold hover:bg-[#DC2626] transition-colors"
+                      >
+                        Absent All
+                      </button>
+                    </div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-3">
-                    <div className={`p-3 border ${subSurface}`}>
-                      <p className={`text-[10px] font-mono uppercase ${muted}`}>Attendance</p>
-                      <p className="text-lg font-semibold mt-1">84.5%</p>
-                      <p className="text-[10px] text-[#465BDB] mt-0.5">Above 75% target</p>
-                    </div>
-                    <div className={`p-3 border ${subSurface}`}>
-                      <p className={`text-[10px] font-mono uppercase ${muted}`}>Current SPI</p>
-                      <p className="text-lg font-semibold mt-1">8.72</p>
-                      <p className={`text-[10px] ${muted} mt-0.5`}>5 Core Courses</p>
-                    </div>
-                    <div className={`p-3 border ${subSurface}`}>
-                      <p className={`text-[10px] font-mono uppercase ${muted}`}>Upcoming</p>
-                      <p className="text-lg font-semibold mt-1">3 Tasks</p>
-                      <p className={`text-[10px] ${muted} mt-0.5`}>Due this week</p>
-                    </div>
+                  <div className="space-y-2.5">
+                    {schedule.map((course) => (
+                      <div
+                        key={course.id}
+                        className={`rounded-xl border p-3.5 flex flex-wrap items-center justify-between gap-3 ${cardBg}`}
+                      >
+                        <div>
+                          <p className="text-sm font-bold">{course.name}</p>
+                          <div className={`flex items-center gap-1.5 text-[11px] mt-0.5 ${mutedText}`}>
+                            <Clock className="w-3 h-3" />
+                            <span>{course.time}</span>
+                          </div>
+                          <span
+                            className={`inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded text-[10px] font-medium ${subCardBg}`}
+                          >
+                            <MapPin className="w-2.5 h-2.5 text-[#2563EB]" />
+                            {course.room}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => markClass(course.id, 'present')}
+                            className={`px-3 py-1.5 rounded-lg text-[11px] font-bold tracking-wide transition-all ${
+                              course.status === 'present'
+                                ? 'bg-[#059669] text-white ring-2 ring-[#10B981]/50'
+                                : 'bg-[#10B981] text-white hover:bg-[#059669]'
+                            }`}
+                          >
+                            PRESENT
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => markClass(course.id, 'absent')}
+                            className={`px-3 py-1.5 rounded-lg text-[11px] font-bold tracking-wide transition-all ${
+                              course.status === 'absent'
+                                ? 'bg-[#B91C1C] text-white ring-2 ring-[#EF4444]/50'
+                                : 'bg-[#EF4444] text-white hover:bg-[#DC2626]'
+                            }`}
+                          >
+                            ABSENT
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Right: Attendance Overview (Sem 3) */}
+                <div
+                  className={`${
+                    viewport === 'mobile' ? '' : 'lg:col-span-5'
+                  } rounded-2xl border p-4 flex flex-col justify-between ${cardBg}`}
+                >
+                  <p className={`text-[11px] font-bold uppercase tracking-wider mb-3 ${mutedText}`}>
+                    ATTENDANCE OVERVIEW (SEM 3)
+                  </p>
+
+                  <div className="flex justify-center my-2">
+                    <CircularRing
+                      percentage={attendancePct}
+                      color="#2563EB"
+                      trackColor={darkMode ? '#262B38' : '#E2E8F0'}
+                      size={88}
+                    />
                   </div>
 
-                  <div className={`p-3.5 border ${subSurface}`}>
-                    <p className={`text-[11px] font-mono uppercase ${muted} mb-2.5`}>
-                      Today&apos;s Schedule
-                    </p>
-                    <div className="space-y-2 text-xs">
-                      <div className="flex items-center justify-between">
-                        <span>Data Structures &amp; Algorithms</span>
-                        <span className={`font-mono text-[11px] ${muted}`}>09:00 – 10:00</span>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span>Linear Algebra for AI</span>
-                        <span className={`font-mono text-[11px] ${muted}`}>11:00 – 12:00</span>
-                      </div>
+                  <div className="grid grid-cols-2 gap-2 mt-3">
+                    <div className={`rounded-lg border px-3 py-2 flex items-center justify-between text-xs ${subCardBg}`}>
+                      <span className={mutedText}>Present:</span>
+                      <span className="font-bold">{totalPresent}</span>
+                    </div>
+                    <div className={`rounded-lg border px-3 py-2 flex items-center justify-between text-xs ${subCardBg}`}>
+                      <span className={mutedText}>Absent:</span>
+                      <span className="font-bold">{totalAbsent}</span>
+                    </div>
+                    <div className={`rounded-lg border px-3 py-2 flex items-center justify-between text-xs ${subCardBg}`}>
+                      <span className={mutedText}>Total Classes:</span>
+                      <span className="font-bold">{totalClasses}</span>
+                    </div>
+                    <div className={`rounded-lg border px-3 py-2 flex items-center justify-between text-xs ${subCardBg}`}>
+                      <span className={mutedText}>Active Courses:</span>
+                      <span className="font-bold">8</span>
                     </div>
                   </div>
                 </div>
-              )}
-
-              {activeTab === 'attendance' && (
-                <div className="space-y-3.5">
-                  <div>
-                    <p className={`text-[11px] font-mono uppercase ${muted}`}>Attendance Tracker</p>
-                    <h4 className="text-base font-semibold mt-0.5">Course-wise Status</h4>
-                  </div>
-                  {[
-                    { code: 'CS201', name: 'Data Structures', pct: '88%', status: 'Safe (+3 classes)' },
-                    { code: 'AI204', name: 'Probability & Statistics', pct: '76%', status: 'Borderline (Attend next)' },
-                    { code: 'CS208', name: 'Database Systems', pct: '92%', status: 'Safe (+5 classes)' },
-                  ].map((course) => (
-                    <div
-                      key={course.code}
-                      className={`p-3 border ${subSurface} flex items-center justify-between gap-4`}
-                    >
-                      <div>
-                        <p className="text-xs font-medium">
-                          <span className="font-mono text-[#465BDB] mr-2">{course.code}</span>
-                          {course.name}
-                        </p>
-                        <p className={`text-[11px] ${muted} mt-0.5`}>{course.status}</p>
-                      </div>
-                      <span className="text-sm font-mono font-semibold">{course.pct}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {activeTab === 'cgpa' && (
-                <div className="space-y-4">
-                  <div>
-                    <p className={`text-[11px] font-mono uppercase ${muted}`}>CGPA Predictor</p>
-                    <h4 className="text-base font-semibold mt-0.5">Target Grade Simulation</h4>
-                  </div>
-                  <div className={`p-4 border ${subSurface} space-y-3`}>
-                    <div className="flex items-center justify-between text-xs">
-                      <span className={muted}>Current CGPA</span>
-                      <span className="font-mono font-semibold">8.60</span>
-                    </div>
-                    <div className="flex items-center justify-between text-xs">
-                      <span className={muted}>Expected Semester SPI</span>
-                      <span className="font-mono font-semibold text-[#465BDB]">9.00</span>
-                    </div>
-                    <div className={`pt-3 border-t ${borderCol} flex items-center justify-between`}>
-                      <span className="text-xs font-medium">Projected Cumulative CGPA</span>
-                      <span className="text-lg font-mono font-semibold text-[#465BDB]">8.74</span>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {activeTab === 'timetable' && (
-                <div className="space-y-3">
-                  <div>
-                    <p className={`text-[11px] font-mono uppercase ${muted}`}>Weekly Timetable</p>
-                    <h4 className="text-base font-semibold mt-0.5">Wednesday Schedule</h4>
-                  </div>
-                  {[
-                    { time: '09:00', title: 'Data Structures Lab', room: 'Lab 02' },
-                    { time: '11:00', title: 'Linear Algebra', room: 'LH-104' },
-                    { time: '14:30', title: 'Database Management Systems', room: 'LH-201' },
-                  ].map((slot) => (
-                    <div
-                      key={slot.time}
-                      className={`p-3 border ${subSurface} flex items-center justify-between text-xs`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <span className="font-mono text-[#465BDB]">{slot.time}</span>
-                        <span className="font-medium">{slot.title}</span>
-                      </div>
-                      <span className={`font-mono text-[11px] ${muted}`}>{slot.room}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Companion Mobile Responsive Frame (3 Cols) */}
-        <div
-          className={`lg:col-span-3 border ${borderCol} ${surface} transition-colors duration-300 p-3.5 max-w-[260px] mx-auto w-full`}
-        >
-          <div className={`flex items-center justify-between pb-2.5 mb-3 border-b ${borderCol}`}>
-            <span className="text-[10px] font-mono uppercase tracking-wider">SEMTREK</span>
-            <span className="text-[10px] font-mono text-[#465BDB]">Mobile UI</span>
-          </div>
-
-          <div className="space-y-2.5">
-            <div className={`p-2.5 border ${subSurface}`}>
-              <p className={`text-[10px] font-mono ${muted}`}>ATTENDANCE</p>
-              <p className="text-base font-semibold mt-0.5">84.5%</p>
-            </div>
-            <div className={`p-2.5 border ${subSurface}`}>
-              <p className={`text-[10px] font-mono ${muted}`}>NEXT CLASS</p>
-              <p className="text-xs font-medium mt-0.5">Linear Algebra</p>
-              <p className={`text-[10px] font-mono ${muted}`}>11:00 AM • LH-104</p>
-            </div>
-            <div className={`p-2.5 border ${subSurface}`}>
-              <p className={`text-[10px] font-mono ${muted}`}>CGPA TARGET</p>
-              <p className="text-xs font-medium mt-0.5 text-[#465BDB]">8.74 Projected</p>
-            </div>
-          </div>
+              </div>
+            </>
+          )}
         </div>
       </div>
     </div>
@@ -672,11 +994,10 @@ const SemtrekMockup = () => {
 /**
  * ============================================================================
  * SUB-COMPONENT: Interactive IRCTC Mobile UX Redesign Mockup
- * 3 clean mobile frames + Original vs. Redesigned honest placeholder tab.
  * ============================================================================
  */
 const IrctcMockup = () => {
-  const [viewMode, setViewMode] = useState('redesigned'); // 'redesigned' | 'comparison'
+  const [viewMode, setViewMode] = useState('redesigned');
   const [fromStation, setFromStation] = useState({ code: 'ADI', name: 'Ahmedabad Jn' });
   const [toStation, setToStation] = useState({ code: 'NDLS', name: 'New Delhi' });
   const [selectedClass, setSelectedClass] = useState('3A');
@@ -689,7 +1010,6 @@ const IrctcMockup = () => {
 
   return (
     <div className="space-y-5">
-      {/* View Switcher Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-[#FFFFFF] border border-[#E5E5E5]">
         <div className="flex items-center gap-2">
           <button
@@ -715,9 +1035,7 @@ const IrctcMockup = () => {
             Original vs. Redesigned
           </button>
         </div>
-        <span className="text-[11px] font-mono text-[#777777]">
-          Interactive Concept Screens
-        </span>
+        <span className="text-[11px] font-mono text-[#777777]">Interactive Concept Screens</span>
       </div>
 
       {viewMode === 'redesigned' ? (
@@ -734,7 +1052,6 @@ const IrctcMockup = () => {
 
               <h4 className="text-sm font-semibold text-[#171717] mb-3">Plan your journey</h4>
 
-              {/* Interactive Station Swap */}
               <div className="relative space-y-2 mb-4">
                 <div className="p-2.5 bg-[#F7F6F2] border border-[#E5E5E5]">
                   <p className="text-[10px] font-mono text-[#777777]">FROM</p>
@@ -760,7 +1077,6 @@ const IrctcMockup = () => {
                 </div>
               </div>
 
-              {/* Date & Class Chips */}
               <div className="mb-4">
                 <p className="text-[10px] font-mono text-[#777777] mb-1.5">TRAVEL CLASS</p>
                 <div className="flex gap-1.5">
@@ -810,7 +1126,6 @@ const IrctcMockup = () => {
                 {[
                   {
                     name: 'Rajdhani Express',
-                    no: '12957',
                     time: '17:40 → 07:30',
                     status: 'AVL 24',
                     statusColor: 'text-emerald-700 bg-emerald-50 border-emerald-200',
@@ -818,7 +1133,6 @@ const IrctcMockup = () => {
                   },
                   {
                     name: 'Ashram Express',
-                    no: '12915',
                     time: '19:20 → 10:05',
                     status: 'RAC 06',
                     statusColor: 'text-amber-700 bg-amber-50 border-amber-200',
@@ -826,7 +1140,6 @@ const IrctcMockup = () => {
                   },
                   {
                     name: 'Swarna Jayanti',
-                    no: '12957',
                     time: '21:10 → 11:45',
                     status: 'WL 12',
                     statusColor: 'text-rose-700 bg-rose-50 border-rose-200',
@@ -889,7 +1202,6 @@ const IrctcMockup = () => {
                 </div>
               </div>
 
-              {/* Transparent Fare Summary */}
               <div className="p-2.5 border border-[#E5E5E5] space-y-1 text-[11px]">
                 <div className="flex justify-between text-[#777777]">
                   <span>Base Fare ({selectedClass})</span>
@@ -914,7 +1226,6 @@ const IrctcMockup = () => {
           </div>
         </div>
       ) : (
-        /* Honest Original vs. Redesigned Comparison Frame */
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="border border-dashed border-[#777777]/50 bg-[#FFFFFF] p-8 flex flex-col items-center justify-center text-center min-h-[300px]">
             <Frame className="w-7 h-7 text-[#777777] mb-3" />
@@ -922,8 +1233,8 @@ const IrctcMockup = () => {
               Original IRCTC Screenshot
             </p>
             <p className="text-sm text-[#777777] max-w-xs">
-              Placeholder frame reserved for the original IRCTC mobile app screenshot to enable an
-              accurate side-by-side UX comparison.
+              Reserved frame for original IRCTC app screenshots to show an accurate side-by-side
+              comparison.
             </p>
           </div>
 
@@ -965,14 +1276,13 @@ const IrctcMockup = () => {
 
 /**
  * ============================================================================
- * COMPONENT 3: ProjectCard / Selected Work Section
+ * COMPONENT 3: Selected Work Section
  * ============================================================================
  */
 const WorkSection = () => {
   return (
     <section id="work" className="py-20 sm:py-28 lg:py-32 border-b border-[#E5E5E5]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        {/* Section Header */}
         <Reveal>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-10 mb-16 border-b border-[#E5E5E5]">
             <div>
@@ -994,7 +1304,6 @@ const WorkSection = () => {
           {/* ================= PROJECT 01: SEMTREK ================= */}
           <Reveal>
             <article className="space-y-10">
-              {/* Project Header */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
                 <div className="lg:col-span-8">
                   <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -1031,33 +1340,33 @@ const WorkSection = () => {
                 tracking, and student productivity tools into one place.
               </p>
 
-              {/* Interactive Desktop + Mobile Preview */}
+              {/* Real Interactive Semtrek Preview */}
               <SemtrekMockup />
 
-              {/* 3-Column Editorial Breakdown */}
+              {/* 3-Column Breakdown */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-6 border-t border-[#E5E5E5]">
                 <div>
                   <h4 className="text-xs font-mono uppercase tracking-[0.14em] text-[#171717] mb-3">
                     Overview &amp; Key Features
                   </h4>
                   <ul className="space-y-1.5 text-sm text-[#777777]">
-                    <li>• Attendance management</li>
-                    <li>• Academic performance tracking</li>
-                    <li>• CGPA prediction tools</li>
-                    <li>• Timetable and calendar</li>
+                    <li>• Attendance management &amp; standing alerts</li>
+                    <li>• Academic performance &amp; internals tracking</li>
+                    <li>• CGPA prediction calculator</li>
+                    <li>• Today&apos;s schedule &amp; timetable</li>
                     <li>• Student productivity workflows</li>
-                    <li>• Cohesive Dark Mode support</li>
+                    <li>• Light &amp; Dark mode support</li>
                   </ul>
                 </div>
 
                 <div>
                   <h4 className="text-xs font-mono uppercase tracking-[0.14em] text-[#171717] mb-3">
-                    Key Design Decisions
+                    Design Decisions
                   </h4>
                   <p className="text-sm text-[#777777] leading-relaxed">
-                    Structured dense academic metrics into scannable cards with clear typographic
-                    hierarchy, minimized friction in daily attendance checks, and established
-                    consistent light and dark surface tokens for late-night study sessions.
+                    Designed a floating pill navigation bar and clear circular attendance rings so
+                    students can check their semester standing at a glance and mark daily classes
+                    Present or Absent in a single tap.
                   </p>
                 </div>
 
@@ -1073,39 +1382,52 @@ const WorkSection = () => {
                 </div>
               </div>
 
-              {/* Action Links (Placeholders) */}
+              {/* Real External Links */}
               <div className="flex flex-wrap items-center gap-3 pt-2">
-                {['Figma Design File', 'Interactive Prototype', 'Live Project'].map((label) => (
-                  <a
-                    key={label}
-                    href="#work"
-                    onClick={(e) => e.preventDefault()}
-                    title="Placeholder link — URL to be added"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-mono uppercase tracking-wider border border-[#171717] text-[#171717] hover:bg-[#465BDB] hover:border-[#465BDB] hover:text-[#FFFFFF] transition-colors"
-                  >
-                    {label}
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                ))}
-                <span className="text-[11px] font-mono text-[#777777] ml-1">
-                  (Placeholder links — URLs to be added)
-                </span>
+                <a
+                  href="https://semtrek.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-mono uppercase tracking-wider bg-[#171717] text-[#F7F6F2] hover:bg-[#465BDB] transition-colors"
+                >
+                  Live Project
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+
+                <a
+                  href="https://www.figma.com/design/1fy58BsZrQG7yttDKTALx4/Semtrek?node-id=0-1&p=f&t=xX9Lyo0j3dMXa4Ft-0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-mono uppercase tracking-wider border border-[#171717] text-[#171717] hover:bg-[#465BDB] hover:border-[#465BDB] hover:text-[#FFFFFF] transition-colors"
+                >
+                  <FigmaIcon className="w-3.5 h-3.5" />
+                  Figma Design File
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+
+                <a
+                  href="https://github.com/aryan-pandit1/Semtrek"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-mono uppercase tracking-wider border border-[#171717] text-[#171717] hover:bg-[#465BDB] hover:border-[#465BDB] hover:text-[#FFFFFF] transition-colors"
+                >
+                  <GithubIcon className="w-3.5 h-3.5" />
+                  GitHub Repository
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
               </div>
             </article>
           </Reveal>
 
-          {/* Divider */}
           <div className="border-t border-[#E5E5E5]" />
 
           {/* ================= PROJECT 02: IRCTC RAIL REDESIGN ================= */}
           <Reveal>
             <article className="space-y-10">
-              {/* Project Header */}
               <div className="space-y-4">
-                {/* Explicit Concept Disclaimer Badge */}
                 <div className="inline-flex items-center gap-2 px-3 py-1.5 border border-[#465BDB]/40 bg-[#465BDB]/5 text-[#465BDB] text-[11px] font-mono uppercase tracking-[0.12em]">
                   <Info className="w-3.5 h-3.5" />
-                  Self-Initiated Concept Redesign — Not Affiliated with IRCTC
+                  Self-Initiated UI/UX Concept Project — Not Affiliated with IRCTC
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
@@ -1135,10 +1457,8 @@ const WorkSection = () => {
                 details easier to understand.
               </p>
 
-              {/* Interactive Mobile Screens + Comparison Tab */}
               <IrctcMockup />
 
-              {/* 3-Column Editorial Breakdown */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-6 border-t border-[#E5E5E5]">
                 <div>
                   <h4 className="text-xs font-mono uppercase tracking-[0.14em] text-[#171717] mb-3">
@@ -1176,23 +1496,18 @@ const WorkSection = () => {
                 </div>
               </div>
 
-              {/* Action Links (Placeholders) */}
+              {/* Real Figma Link */}
               <div className="flex flex-wrap items-center gap-3 pt-2">
-                {['Figma Design File', 'Interactive Prototype'].map((label) => (
-                  <a
-                    key={label}
-                    href="#work"
-                    onClick={(e) => e.preventDefault()}
-                    title="Placeholder link — URL to be added"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-mono uppercase tracking-wider border border-[#171717] text-[#171717] hover:bg-[#465BDB] hover:border-[#465BDB] hover:text-[#FFFFFF] transition-colors"
-                  >
-                    {label}
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                ))}
-                <span className="text-[11px] font-mono text-[#777777] ml-1">
-                  (Placeholder links — URLs to be added)
-                </span>
+                <a
+                  href="https://www.figma.com/design/t7g0TzeFnt77ZKa06zy16q/IRCTC?node-id=0-1&p=f&t=uJkS3sG6FwyTfoP8-0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-mono uppercase tracking-wider bg-[#171717] text-[#F7F6F2] hover:bg-[#465BDB] transition-colors"
+                >
+                  <FigmaIcon className="w-3.5 h-3.5" />
+                  Figma Design File
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
               </div>
             </article>
           </Reveal>
@@ -1205,7 +1520,6 @@ const WorkSection = () => {
 /**
  * ============================================================================
  * COMPONENT 4: About
- * Two-column editorial layout with structured metadata table.
  * ============================================================================
  */
 const About = () => {
@@ -1230,7 +1544,6 @@ const About = () => {
           </h2>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-            {/* Left Column: Structured Metadata Table */}
             <div className="lg:col-span-5">
               <dl className="divide-y divide-[#E5E5E5] border-y border-[#E5E5E5]">
                 <div className="py-5">
@@ -1263,7 +1576,6 @@ const About = () => {
               </dl>
             </div>
 
-            {/* Right Column: Editorial Prose */}
             <div className="lg:col-span-7 space-y-6">
               <p className="text-base sm:text-lg text-[#171717] leading-relaxed">
                 I&apos;m Aryan, an Artificial Intelligence undergraduate at IIIT Vadodara. My
@@ -1276,7 +1588,6 @@ const About = () => {
                 creative interests influence how I approach visual design and user experiences.
               </p>
 
-              {/* Typographic Focus Highlights */}
               <div className="pt-6 border-t border-[#E5E5E5]">
                 <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#777777] mb-3.5">
                   Core Intersections
@@ -1302,64 +1613,148 @@ const About = () => {
 
 /**
  * ============================================================================
+ * SUB-COMPONENT: Artwork Card with Graceful Studio Archival Fallback
+ * Renders local /artworks/*.jpg if present; falls back cleanly if not yet added.
+ * ============================================================================
+ */
+const ArtworkCard = ({ art, index, onSelect }) => {
+  const [imgError, setImgError] = useState(!art.image);
+
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(art)}
+      className="group text-left border border-[#262626] bg-[#1B1B1B] hover:border-[#465BDB] transition-colors p-4 flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-[#465BDB]"
+    >
+      <div className="relative aspect-[4/5] w-full bg-[#141414] border border-[#262626] mb-4 overflow-hidden">
+        {!imgError && art.image ? (
+          <img
+            src={art.image}
+            alt={`${art.title} — ${art.medium} by Aryan Pandit`}
+            loading="lazy"
+            onError={() => setImgError(true)}
+            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+          />
+        ) : (
+          <div className="w-full h-full flex flex-col justify-between p-5 border border-dashed border-[#333333]">
+            <div className="flex items-center justify-between text-[10px] font-mono text-[#777777]">
+              <span>ARCHIVE / {String(index + 1).padStart(2, '0')}</span>
+              <span>{art.category.toUpperCase()}</span>
+            </div>
+
+            <div className="my-auto text-center px-2">
+              <Frame className="w-6 h-6 text-[#465BDB] mx-auto mb-3 opacity-80" />
+              <p className="font-serif italic text-xl text-[#F7F6F2] mb-1.5">{art.title}</p>
+              <p className="text-[11px] font-mono text-[#A3A3A3]">{art.medium}</p>
+              <p className="text-xs text-[#777777] mt-2 leading-relaxed line-clamp-3">
+                {art.description}
+              </p>
+            </div>
+
+            <div className="flex items-center justify-between text-[10px] font-mono text-[#777777] pt-3 border-t border-[#262626]">
+              <span>@aryan_art.z</span>
+              <span className="text-[#465BDB] group-hover:underline">View Details →</span>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div>
+        <p className="text-[11px] font-mono uppercase tracking-wider text-[#465BDB] mb-1">
+          {art.medium}
+        </p>
+        <h3 className="text-base font-medium text-[#F7F6F2] group-hover:text-[#FFFFFF]">
+          {art.title}
+        </h3>
+      </div>
+    </button>
+  );
+};
+
+/**
+ * ============================================================================
  * COMPONENT 5: CreativeGallery ("Beyond the Screen")
- * Selective Dark Section (#171717) with replaceable artwork placeholders.
+ * Selective dark section (#141414) showcasing Aryan's real artwork collection.
  * ============================================================================
  */
 const CreativeGallery = () => {
   const [activeFilter, setActiveFilter] = useState('All');
   const [selectedPiece, setSelectedPiece] = useState(null);
 
-  const categories = ['All', 'Pencil Portraits', 'Charcoal', 'Pen Drawings', 'Apparel Graphics'];
+  const categories = ['All', 'Portraits', 'Colored Pencil', 'Ballpoint Pen', 'Apparel Graphics'];
 
   const artworks = [
     {
-      id: 'art-01',
-      title: 'Pencil Portrait Study I',
-      category: 'Pencil Portraits',
-      medium: 'Graphite on Paper',
-      aspect: '4 : 5',
-      context: 'Observational portrait study focusing on proportion, tonal gradation, and light.',
+      id: 'einstein',
+      title: 'Albert Einstein',
+      category: 'Portraits',
+      medium: 'Graphite & Charcoal Portrait',
+      image: '/artworks/einstein.jpg',
+      description:
+        'Hyper-realistic portrait study focusing on fine hair strands, spectacles, and tonal sweater texture.',
     },
     {
-      id: 'art-02',
-      title: 'Charcoal Figure & Contrast Study',
-      category: 'Charcoal',
-      medium: 'Charcoal on Textured Paper',
-      aspect: '4 : 5',
-      context: 'Exploring dramatic shadow shapes, high-contrast value ranges, and expressive texture.',
+      id: 'bee',
+      title: 'Honeybee Macro Study',
+      category: 'Colored Pencil',
+      medium: 'Colored Pencil Illustration',
+      image: '/artworks/bee.jpg',
+      description:
+        'Macro realism study exploring translucent veined wings, fine fur texture, and grounded cast shadow.',
     },
     {
-      id: 'art-03',
-      title: 'Ink & Ballpoint Sketch',
-      category: 'Pen Drawings',
-      medium: 'Ballpoint & Ink on Paper',
-      aspect: '4 : 5',
-      context: 'Direct-to-ink line work emphasizing hatching, contour control, and visual rhythm.',
+      id: 'shiva',
+      title: 'Lord Shiva',
+      category: 'Ballpoint Pen',
+      medium: 'Black Ballpoint Pen Illustration',
+      image: '/artworks/shiva.jpg',
+      description:
+        'High-contrast chiaroscuro shading executed entirely with black ballpoint pen.',
     },
     {
-      id: 'art-04',
-      title: 'Argo Gaming Club — Apparel Graphic',
+      id: 'luffy',
+      title: 'Monkey D. Luffy',
+      category: 'Ballpoint Pen',
+      medium: 'Ballpoint Pen Sketch',
+      image: '/artworks/luffy.jpg',
+      description:
+        'Expressive cross-hatched character portrait study rendered directly in a spiral sketchbook.',
+    },
+    {
+      id: 'elder',
+      title: 'Elder Portrait',
+      category: 'Portraits',
+      medium: 'Colored Pencil Realism',
+      image: '/artworks/elder-portrait.jpg',
+      description:
+        'Observational realism study focused on lens refraction, layered skin tones, and beard texture.',
+    },
+    {
+      id: 'pennywise',
+      title: 'Pennywise',
+      category: 'Colored Pencil',
+      medium: 'Oil Pastel & Colored Pencil',
+      image: '/artworks/pennywise.jpg',
+      description:
+        'Bold complementary color theory study contrasting cool cyan highlights against warm shadows.',
+    },
+    {
+      id: 'spiderman',
+      title: 'Iron Spider-Man (WIP)',
+      category: 'Colored Pencil',
+      medium: 'Colored Pencil & Pen',
+      image: '/artworks/spiderman.jpg',
+      description:
+        'Work-in-progress studio shot highlighting metallic suit layering and crisp ink detailing.',
+    },
+    {
+      id: 'argo-apparel',
+      title: 'Argo Gaming Club Apparel',
       category: 'Apparel Graphics',
-      medium: 'Vector & Print Layout',
-      aspect: '4 : 5',
-      context: 'Custom club t-shirt and merchandise graphic designed for Argo Gaming Club at IIIT Vadodara.',
-    },
-    {
-      id: 'art-05',
-      title: 'Pencil Portrait Study II',
-      category: 'Pencil Portraits',
-      medium: 'Graphite on Paper',
-      aspect: '4 : 5',
-      context: 'Detailed facial structure and shading practice on archival sketch paper.',
-    },
-    {
-      id: 'art-06',
-      title: 'Argo Gaming Club — Merch Concept',
-      category: 'Apparel Graphics',
-      medium: 'Apparel Graphic Design',
-      aspect: '4 : 5',
-      context: 'Typography-driven streetwear graphic exploration for Argo Gaming Club, IIIT Vadodara.',
+      medium: 'Graphic & Merch Design',
+      image: null,
+      description:
+        'Custom t-shirt and merchandise graphics designed for Argo Gaming Club at IIIT Vadodara.',
     },
   ];
 
@@ -1371,12 +1766,11 @@ const CreativeGallery = () => {
   return (
     <section
       id="creative"
-      className="bg-[#171717] text-[#F7F6F2] py-20 sm:py-28 lg:py-32 border-b border-[#2A2A2A]"
+      className="bg-[#141414] text-[#F7F6F2] py-20 sm:py-28 lg:py-32 border-b border-[#262626]"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <Reveal>
-          {/* Header */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 mb-12 border-b border-[#2A2A2A]">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 mb-12 border-b border-[#262626]">
             <div>
               <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#465BDB] mb-3">
                 03 / Creative Corner
@@ -1385,11 +1779,22 @@ const CreativeGallery = () => {
                 Beyond the{' '}
                 <span className="font-serif italic font-normal text-[#F7F6F2]/85">Screen</span>.
               </h2>
+              <p className="text-sm sm:text-base text-[#A3A3A3] max-w-xl leading-relaxed mt-4">
+                Traditional illustration sharpens my eye for proportion, light, contrast, and visual
+                storytelling—skills that directly inform my approach to digital interfaces.
+              </p>
             </div>
-            <p className="text-sm sm:text-base text-[#A3A3A3] max-w-md leading-relaxed">
-              Traditional illustration sharpens my eye for proportion, light, contrast, and visual
-              storytelling—skills that directly inform my approach to digital interfaces.
-            </p>
+
+            <a
+              href="https://www.instagram.com/aryan_art.z/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 px-5 py-3 border border-[#F7F6F2]/30 text-[#F7F6F2] hover:bg-[#465BDB] hover:border-[#465BDB] transition-colors text-xs font-mono uppercase tracking-wider shrink-0 self-start lg:self-end"
+            >
+              <InstagramIcon className="w-4 h-4" />
+              Follow @aryan_art.z on Instagram
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
           </div>
 
           {/* Filter Tabs */}
@@ -1401,8 +1806,8 @@ const CreativeGallery = () => {
                 onClick={() => setActiveFilter(cat)}
                 className={`px-3.5 py-2 text-xs font-mono transition-colors border ${
                   activeFilter === cat
-                    ? 'border-[#F7F6F2] bg-[#F7F6F2] text-[#171717]'
-                    : 'border-[#2A2A2A] text-[#A3A3A3] hover:border-[#777777] hover:text-[#F7F6F2]'
+                    ? 'border-[#F7F6F2] bg-[#F7F6F2] text-[#141414]'
+                    : 'border-[#262626] text-[#A3A3A3] hover:border-[#777777] hover:text-[#F7F6F2]'
                 }`}
               >
                 {cat}
@@ -1410,63 +1815,32 @@ const CreativeGallery = () => {
             ))}
           </div>
 
-          {/* Editorial Gallery Grid — Replaceable Artwork Placeholders */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Editorial Gallery Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {filtered.map((art, index) => (
-              <button
-                key={art.id}
-                type="button"
-                onClick={() => setSelectedPiece(art)}
-                className="group text-left border border-[#2A2A2A] bg-[#1D1D1D] hover:border-[#465BDB] transition-colors p-4 flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-[#465BDB]"
-              >
-                {/* Architectural Drafting Placeholder Frame */}
-                <div className="relative aspect-[4/5] w-full border border-dashed border-[#3A3A3A] bg-[#171717] mb-4 flex flex-col items-center justify-center p-6 text-center overflow-hidden">
-                  <span className="absolute top-3 left-3 text-[10px] font-mono text-[#777777]">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <span className="absolute top-3 right-3 text-[10px] font-mono text-[#777777]">
-                    {art.aspect}
-                  </span>
-
-                  <Frame className="w-6 h-6 text-[#777777] group-hover:text-[#465BDB] transition-colors mb-3" />
-                  <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#A3A3A3]">
-                    Replace with Artwork Image
-                  </p>
-                  <p className="text-[11px] text-[#777777] mt-1">{art.medium}</p>
-                </div>
-
-                {/* Metadata Footer */}
-                <div>
-                  <p className="text-[11px] font-mono uppercase tracking-wider text-[#465BDB] mb-1">
-                    {art.category}
-                  </p>
-                  <h3 className="text-base font-medium text-[#F7F6F2] group-hover:text-[#FFFFFF]">
-                    {art.title}
-                  </h3>
-                </div>
-              </button>
+              <ArtworkCard key={art.id} art={art} index={index} onSelect={setSelectedPiece} />
             ))}
           </div>
         </Reveal>
       </div>
 
-      {/* Artwork Detail Modal */}
+      {/* Editorial Lightbox Modal */}
       {selectedPiece && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="artwork-modal-title"
-          className="fixed inset-0 z-50 bg-[#000000]/80 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#000000]/85 flex items-center justify-center p-4"
           onClick={() => setSelectedPiece(null)}
         >
           <div
-            className="bg-[#171717] border border-[#2A2A2A] max-w-lg w-full p-6 sm:p-8 text-[#F7F6F2]"
+            className="bg-[#141414] border border-[#262626] max-w-lg w-full p-6 sm:p-8 text-[#F7F6F2]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 pb-4 mb-5 border-b border-[#2A2A2A]">
+            <div className="flex items-start justify-between gap-4 pb-4 mb-5 border-b border-[#262626]">
               <div>
                 <p className="text-[11px] font-mono uppercase tracking-wider text-[#465BDB]">
-                  {selectedPiece.category}
+                  {selectedPiece.medium}
                 </p>
                 <h3 id="artwork-modal-title" className="text-xl font-semibold mt-1">
                   {selectedPiece.title}
@@ -1482,26 +1856,23 @@ const CreativeGallery = () => {
               </button>
             </div>
 
-            <div className="aspect-[16/10] border border-dashed border-[#3A3A3A] bg-[#1D1D1D] flex flex-col items-center justify-center p-6 text-center mb-5">
-              <Frame className="w-7 h-7 text-[#777777] mb-2" />
-              <p className="text-xs font-mono uppercase tracking-wider text-[#A3A3A3]">
-                Artwork Image Placeholder
-              </p>
-              <p className="text-xs text-[#777777] mt-1">
-                Insert high-resolution scan or photograph of this piece here.
-              </p>
-            </div>
+            <p className="text-sm text-[#A3A3A3] leading-relaxed mb-6">
+              {selectedPiece.description}
+            </p>
 
-            <dl className="space-y-3 text-sm">
-              <div>
-                <dt className="text-[11px] font-mono uppercase text-[#777777]">Medium</dt>
-                <dd className="text-[#F7F6F2] mt-0.5">{selectedPiece.medium}</dd>
-              </div>
-              <div>
-                <dt className="text-[11px] font-mono uppercase text-[#777777]">Context</dt>
-                <dd className="text-[#A3A3A3] mt-0.5 leading-relaxed">{selectedPiece.context}</dd>
-              </div>
-            </dl>
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#262626]">
+              <span className="text-xs font-mono text-[#777777]">@aryan_art.z</span>
+              <a
+                href="https://www.instagram.com/aryan_art.z/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#465BDB] text-[#FFFFFF] text-xs font-mono uppercase tracking-wider hover:bg-[#3A4DC4] transition-colors"
+              >
+                <InstagramIcon className="w-3.5 h-3.5" />
+                View More on Instagram
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
           </div>
         </div>
       )}
@@ -1512,7 +1883,7 @@ const CreativeGallery = () => {
 /**
  * ============================================================================
  * COMPONENT 6: Skills
- * Clean 3-column typographic index. No progress bars or percentages.
+ * Clean 3-column typographic index (no progress bars or percentages).
  * ============================================================================
  */
 const Skills = () => {
@@ -1594,7 +1965,6 @@ const Skills = () => {
 /**
  * ============================================================================
  * COMPONENT 7: Contact
- * Functional mailto, one-click email copy, GitHub, and LinkedIn placeholder.
  * ============================================================================
  */
 const Contact = () => {
@@ -1658,20 +2028,22 @@ const Contact = () => {
               </div>
             </div>
 
-            {/* Direct Contact Channels */}
             <div className="lg:col-span-5">
               <div className="border-y border-[#E5E5E5] divide-y divide-[#E5E5E5]">
                 <a
                   href={`mailto:${email}`}
                   className="py-5 flex items-center justify-between group"
                 >
-                  <div>
-                    <p className="text-xs font-mono uppercase tracking-wider text-[#777777]">
-                      Email
-                    </p>
-                    <p className="text-sm sm:text-base font-medium text-[#171717] group-hover:text-[#465BDB] transition-colors mt-0.5">
-                      {email}
-                    </p>
+                  <div className="flex items-center gap-3">
+                    <Mail className="w-4 h-4 text-[#777777]" />
+                    <div>
+                      <p className="text-xs font-mono uppercase tracking-wider text-[#777777]">
+                        Email
+                      </p>
+                      <p className="text-sm sm:text-base font-medium text-[#171717] group-hover:text-[#465BDB] transition-colors mt-0.5">
+                        {email}
+                      </p>
+                    </div>
                   </div>
                   <ArrowUpRight className="w-4 h-4 text-[#777777] group-hover:text-[#465BDB]" />
                 </a>
@@ -1683,7 +2055,7 @@ const Contact = () => {
                   className="py-5 flex items-center justify-between group"
                 >
                   <div className="flex items-center gap-3">
-                    <Github className="w-4 h-4 text-[#777777]" />
+                    <GithubIcon className="w-4 h-4 text-[#777777]" />
                     <div>
                       <p className="text-xs font-mono uppercase tracking-wider text-[#777777]">
                         GitHub
@@ -1696,6 +2068,39 @@ const Contact = () => {
                   <ArrowUpRight className="w-4 h-4 text-[#777777] group-hover:text-[#465BDB]" />
                 </a>
 
+                <a
+                  href="https://www.instagram.com/aryan_art.z/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-5 flex items-center justify-between group"
+                >
+                  <div className="flex items-center gap-3">
+                    <InstagramIcon className="w-4 h-4 text-[#777777]" />
+                    <div>
+                      <p className="text-xs font-mono uppercase tracking-wider text-[#777777]">
+                        Instagram (Art)
+                      </p>
+                      <p className="text-sm sm:text-base font-medium text-[#171717] group-hover:text-[#465BDB] transition-colors mt-0.5">
+                        @aryan_art.z
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-[#777777] group-hover:text-[#465BDB]" />
+                </a>
+
+                <div className="py-5 flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <LinkedinIcon className="w-4 h-4 text-[#777777]" />
+                    <div>
+                      <p className="text-xs font-mono uppercase tracking-wider text-[#777777]">
+                        LinkedIn
+                      </p>
+                      <p className="text-sm font-mono text-[#777777] mt-0.5">
+                        [ADD LINK] — Placeholder
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1708,7 +2113,6 @@ const Contact = () => {
 /**
  * ============================================================================
  * COMPONENT 8: Footer
- * Minimal editorial footer with smooth Back to Top action.
  * ============================================================================
  */
 const Footer = () => {
@@ -1744,7 +2148,6 @@ const Footer = () => {
 export default function Portfolio() {
   return (
     <div className="min-h-screen bg-[#F7F6F2] text-[#171717] antialiased selection:bg-[#465BDB] selection:text-[#FFFFFF]">
-      {/* Load Editorial Typography Pairings */}
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
